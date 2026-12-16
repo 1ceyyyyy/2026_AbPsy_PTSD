@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>走出回声 · PTSD 互动科普站 | 首页</title>
+<!--@shared-css@-->
+<style>
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .cta{text-decoration:none;padding:12px 26px;border-radius:999px;font-size:.95rem;transition:.2s;border:1.5px solid transparent;display:inline-block}
+
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <a class="logo" href="index.html">走出回声 · ECHO OUT</a>
+  <a class="link" href="science.html">回声图鉴</a>
+  <a class="link" href="manual.html">助人自助手册</a>
+  <a class="link hot" href="game.html">闯关体验</a>
+</nav>
+
+<!-- ============ 交互式 Hero：随主题变化的回声场景 ============ -->
+<header class="hero-dark" id="hero">
+  <canvas id="rippleCv" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <span class="kicker">PTSD · 创伤后应激障碍 互动科普</span>
+    <h1>创伤会留下回声，<br><span class="dim">但每一次回应，都能让它变轻一点。</span></h1>
+    <p class="sub">PTSD（创伤后应激障碍）不是"想太多"——经历、在场目睹或得知死亡威胁、严重伤害、性暴力后，侵入、回避、认知情绪改变与警觉增高持续超过 1 个月，并影响生活。
+     </p>
+    <div class="cta-row">
+      <a class="cta solid" id="heroCta" href="quiz.html">先测测你的了解程度 →</a>
+    </div>
+    
+  </div>
+  <div class="hero-ctrl" role="group" aria-label="交互按钮">
+    <button class="hc-btn hc-wind" type="button" data-wind="-1" aria-label="向左吹风">←</button>
+    <button class="hc-btn hc-wind" type="button" data-wind="1" aria-label="向右吹风">→</button>
+    <button class="hc-btn hc-ripple" type="button" data-ripple="1" aria-label="泛起涟漪">涟漪</button>
+    <button class="hc-btn hc-plant" type="button" data-plant="1" aria-label="种花">种花</button>
+  </div>
+  <p class="hero-tip" id="heroTip">按 ← → 或点下方按钮，让风把乌云推远一点</p>
+
+  <div class="cloud-why" id="cloudWhy" hidden>
+    <svg class="cw-arrow" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M36 36C26 35 15 29 10 13"/>
+      <path d="M17.5 15L10 12l2 8.5"/>
+    </svg>
+    <button class="cw-text" id="cloudWhyBtn" type="button">为什么我还在？点我试试</button>
+  </div>
+</header>
+
+
+<!-- ============ 小测门槛（未完成小测时可见） ============ -->
+<p id="gate" class="gate-line">想直接了解或需要帮助？右上角「回声图鉴」「助人自助手册」随时可进；想先测一测，再做 4 道题。<br>危机时请直接拨打 12356、120 或 110。</p>
+
+<div class="gated" id="routeWrap">
+<section class="sm-sec">
+  <div class="sm-head">
+    <h2>站点地图 · 从看懂，到陪伴，再到复原</h2>
+    <span class="sm-hint">点击站点进入</span>
+  </div>
+  <div class="map">
+    <span class="map-stamp" aria-hidden="true">ECHO / 01—03</span>
+    <svg class="map-bg" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+      <path class="contour" d="M-20 60C90 30 170 70 250 46S420 4 520 30"/>
+      <path class="contour" d="M-20 96C100 66 180 104 262 82S430 44 540 66"/>
+      <path class="contour" d="M700 392C790 360 880 392 960 366S1110 330 1220 356"/>
+      <path class="contour" d="M660 420C760 388 860 418 950 392S1120 356 1230 380"/>
+      <path class="route" d="M40 300C120 292 176 266 216 252C300 226 430 214 500 190C556 172 568 152 600 144C642 133 722 162 790 196C842 222 882 242 912 252C1000 272 1082 292 1160 300"/>
+      <path class="route-end" d="M1152 294l10 6-10 6z"/>
+    </svg>
+    <a class="spot" href="science.html" style="--x:18%;--y:63%">
+      <span class="pin" aria-hidden="true"></span>
+      <span class="spot-card">
+        <span class="no">01</span>
+        <span class="name">看懂 · 回声图鉴</span>
+        <ul class="items"><li>诊断标准 A + 四大症状簇</li><li>诊断标准时间轴</li><li>常见误解 · 瓶中的真相</li><li>对生活的真实影响</li></ul>
+      </span>
+    </a>
+    <a class="spot up" href="manual.html" style="--x:50%;--y:36%">
+      <span class="pin" aria-hidden="true"></span>
+      <span class="spot-card">
+        <span class="no">02</span>
+        <span class="name">陪伴 · 助人自助手册</span>
+        <ul class="items"><li>「助人篇」如何陪伴身边的人</li><li>「自助篇」安抚自己的小技巧</li></ul>
+      </span>
+    </a>
+    <a class="spot right" href="game.html" style="--x:76%;--y:63%">
+      <span class="pin" aria-hidden="true"></span>
+      <span class="spot-card">
+        <span class="no">03</span>
+        <span class="name">复原 · 像素闯关</span>
+        <ul class="items"><li>在游戏闯关中学习</li><li>一个创伤源起点</li><li>真实的应对方法</li><li>复原不是遗忘</li></ul>
+      </span>
+    </a>
+    <svg class="map-compass" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+      <circle cx="20" cy="19" r="14"/>
+      <path d="M20 8l3.4 12.4L20 18l-3.4 2.4z" fill="currentColor" stroke="none"/>
+      <text x="20" y="39" text-anchor="middle" font-size="7" fill="currentColor" stroke="none">N</text>
+    </svg>
+    <span class="map-legend" aria-hidden="true"><span class="lg-route"></span>路线<span class="lg-pin"></span>站点</span>
+  </div>
+</section>
+</div>
+
+<a class="float-home" href="index.html" title="返回主页" style="display:none"></a>
+
+<footer>
+  <div class="inner">
+    <div><b>走出回声 · ECHO OUT</b> —— PTSD 互动科普站（课程作品）</div>
+    <div>内容依据 DSM-5-TR、ICD-11 等公开资料整理，仅作科普用途，不能替代专业诊断与治疗。</div>
+    <div>心理援助热线：<span class="hotline">12356</span>（全国统一心理援助热线，24 小时）· 如遇紧急情况请立即拨打 120 / 110 或前往最近医院。</div>
+  
+    <div>本站不收集个人数据；答题记录与主题偏好只保存在你的浏览器本地（localStorage），可随时清除。</div>
+  </div>
+</footer>
+
+<script>
+/* ============ 滚动浮现 ============ */
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ============ 主题叙事文案 ============ */
+const THEME_COPY = {
+  light: { tip: "按 ← → 或点下方按钮，让风把乌云推远一点" },
+  soft:  { tip: "按空格键或点下方按钮，在花海里再种几朵" },
+  dark:  { tip: "按空格键或点下方按钮，让水面泛起涟漪" }
+};
+function curTheme(){ return document.documentElement.getAttribute('data-theme') || 'light'; }
+function applyCopy(){
+  const th = curTheme();
+  const still = document.documentElement.classList.contains('no-motion');
+  let txt = (THEME_COPY[th] || THEME_COPY.light).tip;
+  if(th === 'light' && still) txt = '按一下空格键或手机按钮，把乌云吹散';
+  const tip = document.getElementById('heroTip'); if(tip) tip.textContent = txt;
+}
+applyCopy();
+new MutationObserver(applyCopy).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme','class']});
+
+/* ============ Hero 场景：雨天 / 花海 / 水面 ============ */
+(function(){
+  const cv = document.getElementById('rippleCv');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, t = 0, wind = 0;
+  let clouds = [], whites = [], drops = [], flowers = [], stars = [], ripples = [];
+  let rainbow = 0, whyShown = false, nextWhite = 0;
+  const calm = ()=> document.documentElement.classList.contains('no-motion');
+
+  const heroEl = document.getElementById('hero');
+  const whyEl = document.getElementById('cloudWhy');
+  const whyBtn = document.getElementById('cloudWhyBtn');
+
+  function hideWhy(){
+    if(whyEl){ whyEl.hidden = true; whyEl.classList.remove('on', 'open'); }
+    if(whyBtn) whyBtn.textContent = '为什么我还在？点我试试';
+  }
+  function showWhy(){
+    if(!whyEl) return;
+    whyEl.hidden = false;
+    requestAnimationFrame(function(){ whyEl.classList.add('on'); });
+  }
+  // 点云、点那行字：直接把这行字换成解释，不另开弹窗
+  function explainWhy(){
+    if(!whyEl) return;
+    whyEl.classList.add('open');
+    if(whyBtn) whyBtn.innerHTML = '被吹散的，是那场大雨，<br>留在天空的，是关于它的记忆。<br>但是它不会再把你淋湿了。';
+  }
+  if(whyBtn) whyBtn.addEventListener('click', explainWhy);
+
+  // 花只长在草地上（base 是根部位置），避免悬空
+  function flowerSeed(y0, y1, growing){
+    // 一部分花直接长在草地靠上的位置：花茎长度不变，但花头会探出草地线
+    const high = Math.random() < 0.10;
+    const base = high
+      ? y0 + Math.random()*H*0.035
+      : H*0.65 + Math.random()*(y1 - H*0.65);
+    const h = high ? 40 + Math.random()*10 : 16 + Math.random()*30;
+    const head = base - h;
+    // 花头以天空为背景时不用浅米色和白色（看不见），落在绿地里则可以
+    const ABOVE = [0, 2, 3, 4];
+    const ci = head < H*0.60
+      ? ABOVE[Math.floor(Math.random()*ABOVE.length)]
+      : Math.floor(Math.random()*6);
+    return {
+      x: Math.random()*W, y: head, h: h,
+      ph: Math.random()*Math.PI*2, c: ci,
+      sc: .9 + Math.random(), g: growing ? 0 : 1,
+      t0: growing ? performance.now() : 0
+    };
+  }
+
+  // 四种手搓好的云形，每朵云随机抽一种，只随机大小/深浅/速度/位置
+  const CLOUD_SHAPES = [
+    // 宽扁云
+    [[-0.34,0.03,0.15,0.09],[-0.14,0.0,0.18,0.12],[0.08,-0.02,0.19,0.13],[0.28,0.03,0.14,0.09],[0.0,0.02,0.22,0.08]],
+    // 高耸积云
+    [[-0.2,0.02,0.14,0.1],[-0.02,-0.1,0.17,0.15],[0.16,-0.02,0.14,0.11],[0.0,0.03,0.18,0.08],[-0.1,-0.02,0.1,0.08]],
+    // 小圆云
+    [[0.0,0.0,0.2,0.14],[-0.16,0.02,0.12,0.09],[0.16,0.02,0.12,0.09],[0.0,0.05,0.22,0.08]],
+    // 长条云
+    [[-0.4,0.02,0.13,0.08],[-0.22,0.0,0.15,0.1],[0.0,-0.01,0.16,0.11],[0.2,0.0,0.15,0.1],[0.38,0.02,0.12,0.08],[0.0,0.03,0.3,0.07]]
+  ];
+
+  function makeCloud(){
+    const w = 120 + Math.random()*120;
+    const shape = CLOUD_SHAPES[Math.floor(Math.random()*CLOUD_SHAPES.length)];
+    const parts = shape.map(function(p){
+      return { x: p[0]*w, y: p[1]*w, rx: p[2]*w, ry: p[3]*w };
+    });
+    let l = 1e9, rr = -1e9, tp = 1e9, bt = -1e9;
+    for(const p of parts){
+      l = Math.min(l, p.x - p.rx); rr = Math.max(rr, p.x + p.rx);
+      tp = Math.min(tp, p.y - p.ry); bt = Math.max(bt, p.y + p.ry);
+    }
+    const sc = 0.82 + Math.random()*0.36;
+    let y = 74 + Math.random()*H*0.24;
+    if(y + tp*sc < 64) y = 64 - tp*sc;   // 别顶到页眉上去
+    return {
+      w: w, h: bt - tp, top: tp, bottom: bt, parts: parts, base: { l: l, w: rr - l },
+      x: Math.random()*W, y: y,
+      s: 0.05 + Math.random()*0.12, o: 0.32 + Math.random()*0.26,
+      sc: sc, tone: 'rain', keep: false
+    };
+  }
+
+  function makeWhite(){
+    const c = makeCloud();
+    c.tone = 'white';
+    c.o = 0.45 + Math.random()*0.32;
+    c.s = 0.08 + Math.random()*0.16;
+    c.sc = 0.7 + Math.random()*0.55;
+    c.y = 78 + Math.random()*H*0.2;
+    if(c.y + c.top*c.sc < 64) c.y = 64 - c.top*c.sc;
+    c.x = -c.base.w*c.sc/2 - Math.random()*W*0.5;
+    return c;
+  }
+
+  function build(){
+    clouds = Array.from({length:12}, makeCloud);
+    const kc = clouds[Math.floor(Math.random()*clouds.length)];
+    kc.keep = true; kc.tone = 'keep';
+    kc.x = W*(0.68 + Math.random()*0.06);
+    kc.y = Math.max(92, H*0.17, 66 - kc.top*kc.sc);
+    kc.o = 0.32; kc.sc = 0.95; kc.s = 0;
+    whites = [];
+    rainbow = 0; whyShown = false; nextWhite = 0;
+    hideWhy();
+    drops = Array.from({length:140}, ()=>({
+      x: Math.random()*W, y: Math.random()*H,
+      l: 9 + Math.random()*18, s: 5 + Math.random()*7, a: .25 + Math.random()*.35
+    }));
+    flowers = Array.from({length:180}, ()=>flowerSeed(H*0.615, H*0.99, false));
+    stars = Array.from({length:26}, ()=>({
+      x: Math.random()*W, y: Math.random()*H,
+      r: Math.random()*1.8 + .6, s: Math.random()*.35 + .12,
+      a: Math.random()*.5 + .2, ph: Math.random()*Math.PI*2
+    }));
+    ripples = [];
+    applyCopy();
+  }
+  function resize(){
+    W = cv.width = cv.offsetWidth || 1;
+    H = cv.height = cv.offsetHeight || 1;
+    build();
+  }
+  resize();
+  if('ResizeObserver' in window){
+    new ResizeObserver(function(){
+      if(cv.offsetWidth !== W || cv.offsetHeight !== H) resize();
+    }).observe(cv);
+  } else {
+    addEventListener('resize', resize);
+  }
+
+  function gust(dir){ wind = Math.max(-9, Math.min(9, wind + dir * 3.2)); }
+  function spawnRipples(n){
+    for(let i=0; i<n; i++){
+      ripples.push({
+        x: Math.random()*W, y: Math.random()*H*0.92,
+        r: 3 + Math.random()*12, v: 0.5 + Math.random()*0.9,
+        a: 0.16 + Math.random()*0.22, max: 46 + Math.random()*44
+      });
+    }
+    if(ripples.length > 18) ripples.splice(0, ripples.length - 18);
+  }
+  function plantFlowers(n){
+    for(let i = 0; i < n; i++) flowers.push(flowerSeed(H*0.615, H*0.99, true));
+    if(flowers.length > 330) flowers.splice(0, flowers.length - 330);
+  }
+
+  // 关闭动效时的“一下吹散”：直接跳到雨停后的画面
+  function clearAll(){
+    const kc = clouds.find(function(c){ return c.keep; });
+    clouds = kc ? [kc] : [];
+    drops = [];
+    rainbow = 1;
+    while(whites.length < 4){
+      const w = makeWhite();
+      w.x = W*(0.12 + Math.random()*0.72);
+      whites.push(w);
+    }
+    whyShown = true;
+    const tip = document.getElementById('heroTip');
+    if(tip) tip.textContent = '雨停了。那朵云还在，但它不会再下雨了。';
+    showWhy();
+  }
+
+  function handleKey(e){
+    const th = curTheme();
+    const isSpace = (e.code === 'Space' || e.key === ' ' || e.key === 'Spacebar');
+    if(th === 'dark'){
+      if(isSpace){ if(e.preventDefault) e.preventDefault(); if(!calm()) spawnRipples(3); }
+      return;
+    }
+    if(th === 'soft'){
+      if(isSpace){ if(e.preventDefault) e.preventDefault(); if(!calm()) plantFlowers(3); }
+      return;
+    }
+    if(e.key === 'ArrowLeft' || e.key === 'ArrowRight' || isSpace){
+      if(e.preventDefault) e.preventDefault();
+      if(calm()) clearAll();
+      else if(e.key === 'ArrowLeft') gust(-1);
+      else if(e.key === 'ArrowRight') gust(1);
+    }
+  }
+  addEventListener('keydown', handleKey);
+  // 外层若持有键盘焦点，会把按键转发进来
+  addEventListener('message', function(ev){
+    const d = ev.data;
+    if(d && d.type === 'hero-key') handleKey({ key: d.key, code: d.code });
+  });
+
+  document.querySelectorAll('.hc-btn').forEach(function(b){
+    b.addEventListener('click', function(ev){
+      ev.preventDefault();
+      if(calm()){
+        if(curTheme() === 'light') clearAll();
+        return;
+      }
+      const dir = b.getAttribute('data-wind');
+      if(dir) gust(Number(dir));
+      else if(b.hasAttribute('data-plant')) plantFlowers(3);
+      else spawnRipples(3);
+    });
+  });
+
+  // 点那片留在天上的云，弹出小窗
+  if(heroEl) heroEl.addEventListener('click', function(ev){
+    if(curTheme() !== 'light' || rainbow <= 0) return;
+    if(ev.target.closest && ev.target.closest('a,button')) return;
+    const kc = clouds.find(function(c){ return c.keep; });
+    if(!kc) return;
+    const rect = cv.getBoundingClientRect();
+    const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+    const dx = mx - kc.x, dy = my - (kc.y + (kc.top + kc.bottom)/2*kc.sc);
+    const rad = Math.max(kc.w, kc.bottom - kc.top)*0.55*kc.sc;
+    if(dx*dx + dy*dy < rad*rad) explainWhy();
+  });
+
+  setInterval(function(){
+    if(curTheme() === 'dark' && !calm()) spawnRipples(1);
+  }, 1500);
+
+  // 切换主题时重来一遍：云、雨、涟漪、花海的数量都回到初始值
+  new MutationObserver(function(){
+    ripples = [];
+    build();
+  }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+
+  function sky(c1, c2){
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, c1); g.addColorStop(1, c2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  function cloud(c){
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    ctx.scale(c.sc, c.sc);
+    const g = ctx.createLinearGradient(0, c.top, 0, c.bottom);
+    if(c.tone === 'white'){
+      g.addColorStop(0, 'rgba(255,255,255,' + (c.o*0.95).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(222,234,242,' + (c.o*0.9).toFixed(3) + ')');
+    } else if(c.tone === 'keep'){
+      g.addColorStop(0, 'rgba(192,201,209,' + c.o.toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(162,174,184,' + c.o.toFixed(3) + ')');
+    } else {
+      g.addColorStop(0, 'rgba(134,152,167,' + (c.o*0.92).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(90,108,122,' + c.o.toFixed(3) + ')');
+    }
+    // 同一条路径一次填充：几团椭球拼成一整朵，不会露出圆圈叠痕
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    for(const p of c.parts){
+      ctx.moveTo(p.x + p.rx, p.y);
+      ctx.ellipse(p.x, p.y, p.rx, p.ry, 0, 0, Math.PI*2);
+    }
+    ctx.fill();
+    ctx.restore();
+  }
+  const PETAL = ['#e7b7c4', '#f0d3a8', '#d9c2e4', '#f2c2a4', '#e9a9a2', '#fdfdfb'];
+  const PETAL_EDGE = ['#d79aab', '#e0bd8c', '#c6a9d6', '#dfa084', '#d98f88', '#ded8cc'];
+
+  function blend(c1, c2, k){
+    const a = parseInt(c1.slice(1), 16), b = parseInt(c2.slice(1), 16);
+    const r = Math.round(((a >> 16) & 255) * (1 - k) + ((b >> 16) & 255) * k);
+    const g = Math.round(((a >> 8) & 255) * (1 - k) + ((b >> 8) & 255) * k);
+    const bl = Math.round((a & 255) * (1 - k) + (b & 255) * k);
+    return 'rgb(' + r + ',' + g + ',' + bl + ')';
+  }
+
+  function drawRainbow(k){
+    const cx = W*0.5, cy = H*0.92, R = Math.min(W*0.26, H*0.4);
+    const bands = ['#e7a7a2', '#eec49a', '#f0dfa2', '#a9cfae', '#a2c0d8', '#b9a9cd'];
+    const lw = Math.max(4, R*0.055);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, W, H*0.66); ctx.clip();
+    for(let i=0; i<bands.length; i++){
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.max(1, R - i*lw), Math.PI, Math.PI*2);
+      ctx.globalAlpha = 0.16 * k;
+      ctx.strokeStyle = bands[i];
+      ctx.lineWidth = lw;
+      ctx.stroke();
+    }
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+
+  // 小箭头跟着那片一直没被吹走的云
+  function syncWhy(){
+    if(!whyEl || whyEl.hidden) return;
+    const kc = clouds.find(function(c){ return c.keep; });
+    if(!kc) return;
+    whyEl.style.left = (kc.x + kc.w*kc.sc*0.16) + 'px';
+    whyEl.style.top = (kc.y + kc.bottom*kc.sc - 8) + 'px';
+  }
+
+  // 乌云只减不增：吹散就真的散了，雨会停；只剩那一片浅灰的云
+  function drawLight(){
+    const total = 11;
+    const rainLeft = Math.max(0, clouds.length - 1);
+    const clear = 1 - rainLeft / total;
+    sky(blend('#b3d5ea', '#d9eef9', clear), blend('#eef7fb', '#fffaf0', clear));
+
+    if(clear > 0.1){
+      const sx = W*0.87, sy = H*0.16, sr = Math.min(W, H)*0.072;
+      const gl = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr*4.6);
+      gl.addColorStop(0, 'rgba(255,238,186,' + (0.68*clear).toFixed(3) + ')');
+      gl.addColorStop(0.42, 'rgba(255,230,168,' + (0.2*clear).toFixed(3) + ')');
+      gl.addColorStop(1, 'rgba(255,230,168,0)');
+      ctx.fillStyle = gl;
+      ctx.beginPath(); ctx.arc(sx, sy, sr*4.6, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,247,220,' + (0.78*clear).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI*2); ctx.fill();
+    }
+
+    if(rainLeft <= 0 && !calm()) rainbow = Math.min(1, rainbow + 0.014);
+    if(rainbow > 0) drawRainbow(rainbow);
+
+    ctx.fillStyle = 'rgba(156,190,204,.6)';
+    ctx.beginPath(); ctx.moveTo(0, H*.66);
+    for(let x=0; x<=W; x+=W/5){ ctx.quadraticCurveTo(x+W/10, H*.63, x+W/5, H*.66); }
+    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+
+    // 白云：乌云散尽后才慢慢飘来，按键控制不到它们
+    if(rainLeft <= 0 && !calm() && whites.length < 6 && performance.now() > nextWhite){
+      whites.push(makeWhite());
+      nextWhite = performance.now() + 1400 + Math.random()*1300;
+    }
+    for(const w of whites){
+      if(!calm()){
+        w.x += w.s;
+        const half = w.base.w*w.sc/2;
+        if(w.x - half > W + 40) w.x = -half - 40;
+      }
+      cloud(w);
+    }
+
+    // 乌云：吹出去就不再回来；那片浅灰的云一直在
+    for(let i = clouds.length - 1; i >= 0; i--){
+      const c = clouds[i];
+      if(!c.keep && !calm()){
+        c.x += c.s + wind*0.3;
+        const half = c.base.w*c.sc/2;
+        if(c.x - half > W + 30 || c.x + half < -30){ clouds.splice(i, 1); continue; }
+      }
+      cloud(c);
+    }
+
+    const rain = rainLeft / total;
+    if(rain > 0){
+      for(const d of drops){
+        if(!calm()){
+          d.y += d.s; d.x += wind*0.45;
+          if(d.y > H){ d.y = -12; d.x = Math.random()*W; }
+          if(d.x < -12) d.x = W + 12;
+          if(d.x > W + 12) d.x = -12;
+        }
+        ctx.strokeStyle = 'rgba(112,156,178,' + (d.a*rain).toFixed(3) + ')';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + wind*0.5 - 1.2, d.y + d.l); ctx.stroke();
+      }
+    }
+
+    ctx.strokeStyle = 'rgba(120,150,140,.55)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, H*.86);
+    for(let x=0; x<=W; x+=10){ ctx.lineTo(x, H*.86 + Math.sin((x + t*0.6)*0.03)*4); }
+    ctx.stroke();
+
+    if(rainLeft <= 0 && !whyShown){
+      whyShown = true;
+      const tip = document.getElementById('heroTip');
+      if(tip && curTheme() === 'light') tip.textContent = '雨停了。那朵云还在，但它不会再下雨了。';
+      showWhy();
+    }
+  }
+
+  function flower(f, sway, topY, open){
+    if(open <= 0) return;
+    const bx = f.x + sway, by = topY;
+    const r = 3.6 * f.sc * (0.4 + 0.6 * open);
+    ctx.fillStyle = PETAL[f.c];
+    for(let k=0; k<5; k++){
+      const a = f.ph + k * Math.PI*2/5;
+      ctx.beginPath();
+      ctx.ellipse(bx + Math.cos(a)*r, by + Math.sin(a)*r, r*0.82, r*0.56, a, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(226,182,96,.95)';
+    ctx.beginPath(); ctx.arc(bx, by, r*0.42, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = PETAL_EDGE[f.c];
+    ctx.beginPath(); ctx.arc(bx, by, r*0.2, 0, Math.PI*2); ctx.fill();
+  }
+
+  function drawSoft(){
+    sky('#f6ecdd', '#fbf7ee');
+    ctx.fillStyle = 'rgba(255,244,214,.55)';
+    ctx.beginPath(); ctx.arc(W*0.72, H*0.25, Math.min(W, H)*0.26, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = 'rgba(176,196,150,.5)';
+    ctx.beginPath(); ctx.moveTo(0, H*.60);
+    for(let x=0; x<=W; x+=W/5){ ctx.quadraticCurveTo(x+W/10, H*.56, x+W/5, H*.60); }
+    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+
+    for(const f of flowers){
+      if(f.g < 1) f.g = Math.min(1, (performance.now() - f.t0) / 3000);
+      const g = f.g;
+      const sway = calm() ? 0 : Math.sin(t*0.05 + f.ph) * (3.0 + Math.abs(wind)*0.9) * f.sc * g;
+      const baseY = f.y + f.h;
+      const topY = baseY - f.h * g;
+      ctx.strokeStyle = 'rgba(112,140,96,.8)'; ctx.lineWidth = 1.7;
+      ctx.beginPath(); ctx.moveTo(f.x, baseY);
+      ctx.quadraticCurveTo(f.x + sway*0.45, baseY - (baseY - topY)*0.5, f.x + sway, topY);
+      ctx.stroke();
+      if(g > 0.22){
+        const ls = 5 * f.sc * Math.min(1, g*1.5);
+        ctx.fillStyle = 'rgba(126,158,106,.7)';
+        ctx.beginPath();
+        ctx.ellipse(f.x + sway*0.55 + 5*f.sc, topY + f.h*0.45, ls, ls*0.48, -0.55, 0, Math.PI*2);
+        ctx.fill();
+      }
+      const open = g < 0.55 ? 0 : Math.min(1, (g - 0.55) / 0.45);
+      flower(f, sway, topY, open);
+    }
+
+    if(!calm()){
+      ctx.fillStyle = 'rgba(231,183,196,.45)';
+      for(let i=0; i<18; i++){
+        const px = (i*137 + t*0.5 + wind*7) % (W+40) - 20;
+        const py = (i*61 + t*0.7) % H;
+        ctx.beginPath(); ctx.ellipse(px, py, 3, 1.6, Math.sin(t*0.02 + i), 0, Math.PI*2); ctx.fill();
+      }
+    }
+  }
+
+  function drawDark(){
+    sky('#1d1d30', '#0d0d16');
+    for(const d of stars){
+      if(!calm()){
+        d.y -= d.s; d.ph += .02;
+        if(d.y < -5){ d.y = H + 5; d.x = Math.random()*W; }
+      }
+      ctx.beginPath();
+      ctx.arc(d.x + Math.sin(d.ph)*6, d.y, d.r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(232,195,122,' + (d.a*(0.6 + 0.4*Math.sin(d.ph))).toFixed(3) + ')';
+      ctx.fill();
+    }
+    if(!calm()){
+      for(const r of ripples){ r.r = Math.min(r.max, r.r + r.v); r.a *= 0.972; }
+      ripples = ripples.filter(function(r){ return r.a > 0.01; });
+    }
+    for(const r of ripples){
+      ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(255,233,176,' + r.a.toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); ctx.arc(r.x, r.y, r.r*.6, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(180,160,220,' + (r.a*.55).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.stroke();
+    }
+  }
+
+  (function frame(){
+    if(!calm()){ t += 0.5; wind *= 0.945; }
+    if(W && H){
+      const th = curTheme();
+      if(th === 'soft') drawSoft();
+      else if(th === 'dark') drawDark();
+      else { drawLight(); syncWhy(); }
+    }
+    requestAnimationFrame(frame);
+  })();
+})();
+
+/* ============ 小测解锁状态 + 按钮文案 ============ */
+function setQuizDone(done){
+  document.body.classList.toggle('quiz-done', !!done);
+  const cta = document.getElementById('heroCta');
+  if(cta) cta.textContent = done ? '已完成测试，再做一遍 →' : '先测测你的了解程度 →';
+}
+addEventListener('message', function (e) {
+  var d = e.data;
+  if (d && d.type === 'quiz-state') setQuizDone(!!d.done);
+});
+</script>
+
+
+</body></html>

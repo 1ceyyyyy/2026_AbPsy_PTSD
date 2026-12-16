@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出发前的小测 · 走出回声</title>
+<!--@shared-css@-->
+<style>
+.quiz-crumb{display:block;font-size:.82rem;letter-spacing:.3em;color:var(--ink-soft);margin-bottom:12px}
+.quiz-plain-link{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <a class="logo" href="index.html">走出回声 · ECHO OUT</a>
+  <a class="link homebtn" href="index.html">⌂ 主页</a>
+  <a class="link" href="science.html">回声图鉴</a>
+  <a class="link" href="manual.html">助人自助手册</a>
+  <a class="link hot" href="game.html">闯关体验</a>
+</nav>
+
+<section>
+  <div class="sec-head reveal">
+    <span class="crumb quiz-crumb">PART 0 · 出发之前</span>
+    <h2>互动测验 · 旅程从这里开始</h2>
+    <p>答错和答对都没关系</p>
+    <div class="divider"></div>
+  </div>
+  <div id="doneNote">你之前做过这份小测，这一遍是重做，随便再玩一次。</div>
+  <div class="quiz" id="quiz"></div>
+  <p class="quiz-note">这是科普小测，不构成筛查或诊断；答错答对都不影响你获得帮助。</p>
+  <div class="quiz-score" id="quizScore" role="status" aria-live="polite">你的得分：<b>0</b> / 4　——带着这些答案去 <span class="quiz-plain-link">① 回声图鉴</span> 对照着看，会更清楚。</div>
+  <div id="quizDone" role="status" aria-live="polite" style="display:none;text-align:center;margin-top:30px">
+    <p style="color:var(--ink-soft);margin-bottom:0">谢谢你的耐心回答。可以继续去回声图鉴或手册看看；需要帮助时，12356 / 120 随时可用。</p>
+  </div>
+</section>
+
+<section class="sm-sec gated" style="padding-top:24px">
+  <div class="sm-head">
+    <h2>站点地图 · 从看懂，到陪伴，再到复原</h2>
+    <span class="sm-hint">点击站点进入</span>
+  </div>
+  <div class="map">
+    <span class="map-stamp" aria-hidden="true">ECHO / 01—03</span>
+    <svg class="map-bg" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+      <path class="contour" d="M-20 60C90 30 170 70 250 46S420 4 520 30"/>
+      <path class="contour" d="M-20 96C100 66 180 104 262 82S430 44 540 66"/>
+      <path class="contour" d="M700 392C790 360 880 392 960 366S1110 330 1220 356"/>
+      <path class="contour" d="M660 420C760 388 860 418 950 392S1120 356 1230 380"/>
+      <path class="route" d="M40 300C120 292 176 266 216 252C300 226 430 214 500 190C556 172 568 152 600 144C642 133 722 162 790 196C842 222 882 242 912 252C1000 272 1082 292 1160 300"/>
+      <path class="route-end" d="M1152 294l10 6-10 6z"/>
+    </svg>
+    <a class="spot" href="science.html" style="--x:18%;--y:63%">
+      <span class="pin" aria-hidden="true"></span>
+      <span class="spot-card">
+        <span class="no">01</span>
+        <span class="name">看懂 · 回声图鉴</span>
+        <ul class="items"><li>诊断标准 A + 四大症状簇</li><li>诊断标准时间轴</li><li>常见误解 · 瓶中的真相</li><li>对生活的真实影响</li></ul>
+      </span>
+    </a>
+    <a class="spot up" href="manual.html" style="--x:50%;--y:36%">
+      <span class="pin" aria-hidden="true"></span>
+      <span class="spot-card">
+        <span class="no">02</span>
+        <span class="name">陪伴 · 助人自助手册</span>
+        <ul class="items"><li>「助人篇」如何陪伴身边的人</li><li>「自助篇」安抚自己的小技巧</li></ul>
+      </span>
+    </a>
+    <a class="spot right" href="game.html" style="--x:76%;--y:63%">
+      <span class="pin" aria-hidden="true"></span>
+      <span class="spot-card">
+        <span class="no">03</span>
+        <span class="name">复原 · 像素闯关</span>
+        <ul class="items"><li>在游戏闯关中学习</li><li>一个创伤源起点</li><li>真实的应对方法</li><li>复原不是遗忘</li></ul>
+      </span>
+    </a>
+    <svg class="map-compass" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+      <circle cx="20" cy="19" r="14"/>
+      <path d="M20 8l3.4 12.4L20 18l-3.4 2.4z" fill="currentColor" stroke="none"/>
+      <text x="20" y="39" text-anchor="middle" font-size="7" fill="currentColor" stroke="none">N</text>
+    </svg>
+    <span class="map-legend" aria-hidden="true"><span class="lg-route"></span>路线<span class="lg-pin"></span>站点</span>
+  </div>
+</section>
+
+<a class="float-home" href="index.html" title="返回主页">⌂</a>
+
+<footer>
+  <div class="inner">
+    <div><b>走出回声 · ECHO OUT</b> —— PTSD 互动科普站（课程作品）</div>
+    <div>内容依据 DSM-5-TR、ICD-11 等公开资料整理，仅作科普用途，不能替代专业诊断与治疗。</div>
+    <div>心理援助热线：<span class="hotline">12356</span>（全国统一心理援助热线，24 小时）· 如遇紧急情况请立即拨打 120 / 110 或前往最近医院。</div>
+  
+    <div>本站不收集个人数据；答题记录与主题偏好只保存在你的浏览器本地（localStorage），可随时清除。</div>
+  </div>
+</footer>
+
+<script>
+/* ============ 滚动浮现 ============ */
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ============ 情景测验 ============ */
+const QUESTIONS = [
+  {q:"小许半年前亲历了一场火灾，当时没有大碍。但现在路过烧烤店她会心跳加速、绕远路；夜里反复梦见火光；朋友聚会推掉了三次，「去了怕自己失态」。她的室友觉得：人没受伤，时间也过去半年了，应该翻篇了。你更同意哪种判断？",
+   opts:[
+    "时间这么久了还没缓过来，主要是她太把这件事放心上了",
+    "半年了还在回避、闪回，已经影响到生活——这符合 PTSD 的典型线索，值得专业评估",
+    "这看起来更像抑郁症，跟 PTSD 没什么关系",
+    "不勉强她、也别提火灾，等她自己好起来就行"],
+   a:1,
+   fb:"关键不在「过了多久」，而在症状的性质与功能损害：侵入（梦见火光）、回避（绕路、拒绝聚会）持续半年并明显影响生活——这正是「持续超 1 个月 + 功能损害」的评估线索。绕路和推掉聚会本身就是症状，不是「太放心上」；只靠回避反而会让「危险地图」越画越大。"},
+  {q:"阿哲是消防员，两周前出了一次特别艰难的火场任务。这几天他有点失眠、容易烦躁，嫂子做饭烫了他也会发火，但白天还是照常出勤。家人很紧张，想马上带他去做心理治疗。你怎么看？",
+   opts:[
+    "出现症状了就必须立刻治疗，拖了会变成 PTSD",
+    "先别下结论——事发两周内的应激反应很常见，多数人会自然缓解，先稳住睡眠和日常、观察支持",
+    "他这是职业病，忍一忍就习惯了",
+    "消防员心理素质过硬，这是小题大做"],
+   a:1,
+   fb:"DSM-5-TR 的时间标准在这里很关键：最初 1 个月内的应激反应是普遍现象，多数人会自然缓解，此时贸然贴上「PTSD」标签反而增加心理负担。正确做法是：稳住睡眠、保持日常锚点、温和陪伴；但如果症状持续超过 1 个月且影响功能，就应该启动专业评估。"},
+  {q:"老周的女儿八年前骤然离世。他从不提女儿，绕开以前常去的公园，每晚却仍摆两副碗筷。老伴觉得「不提就是保护他，他不哭说明接受了」。这个说法对吗？",
+   opts:[
+    "对——只要不勾起回忆，就是最好的保护",
+    "不对——「不哭不闹、像个没事人」本身就是回避与麻木的表现，完全回避反而让痛苦长期化",
+    "对——八年都过去了，这就是正常哀伤的过程",
+    "不对——应该安排一次正式的告别仪式，逼他当面说出思念"],
+   a:1,
+   fb:"「平静的表面」可能是回避与麻木，也可能是持续性哀伤。若亲人离世已超过一年，思念与痛苦仍占据日常并影响功能，要考虑持续性哀伤障碍（PGD）；若同时有侵入、回避、负性认知和警觉增高，则需评估 PTSD。两者可能并存。关键是不要用「八年了该放下了」否定他，也不要逼他复盘——把门留开，把节奏交还给对方。"},
+  {q:"小雪的闺蜜刚经历了一场袭击事件，小雪很想帮忙。她列了一个计划，你觉得哪一条最接近「有效支持」？",
+   opts:[
+    "多约她出来聊，反复问她当时的过程，「说出来就痛快了」",
+    "把门留开：「我不问细节，你想说的时候我随时在」；先用吃饭、散步这些日常稳住关系",
+    "带她回到事件发生的地方转一圈，早点面对早点脱敏",
+    "每次见面都劝她「想开点，你还年轻，日子还长」"],
+   a:1,
+   fb:"「主动追问细节」可能直接触发闪回，「带回现场」是只有专业人员评估后才能做的暴露练习，「想开点」否定了痛苦。有效的支持是：稳定在场、倾听不评判、尊重节奏、帮 TA 保留日常锚点，并在合适时机温和地递出专业帮助。"}
+];
+let score = 0, answered = 0;
+const quizEl = document.getElementById('quiz'), scoreEl = document.getElementById('quizScore');
+/* 每道题渲染时把选项顺序随机打乱（正确答案按内容跟着走，不固定位置） */
+function shuffleIdx(n){
+  const a = Array.from({length:n}, (_, i)=>i);
+  for(let i=a.length-1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+QUESTIONS.forEach((item)=>{
+  const d = document.createElement('div');
+  d.className = 'quiz-item reveal in';
+  d.innerHTML = `<div class="q">${item.q}</div>
+    <div class="q-row q-col"></div>
+    <div class="q-fb">${item.fb}</div>`;
+  const row = d.querySelector('.q-row');
+  const fbx = d.querySelector('.q-fb');
+  if (fbx) { fbx.setAttribute('aria-live', 'polite'); fbx.setAttribute('role', 'status'); }
+  shuffleIdx(item.opts.length).forEach((idx, pos)=>{
+    const t = item.opts[idx];
+    const b = document.createElement('button');
+    b.className = 'q-btn opt';
+    b.textContent = String.fromCharCode(65+pos) + ' · ' + t;
+    b.dataset.correct = idx === item.a ? '1' : '0';
+    b.onclick = ()=>{
+      row.querySelectorAll('.q-btn').forEach(x=>{x.disabled=true;});
+      if(idx === item.a){ b.classList.add('sel-ok'); d.classList.add('ok'); score++; }
+      else { b.classList.add('sel-no'); d.classList.add('no');
+        row.querySelector('.q-btn[data-correct="1"]').classList.add('sel-ok'); }
+      d.querySelector('.q-fb').style.display = 'block';
+      answered++;
+      if(answered === QUESTIONS.length){
+        scoreEl.style.display='block';
+        scoreEl.querySelector('b').textContent = score;
+        document.getElementById('quizDone').style.display = 'block';
+        /* 本页也解锁：显示页眉入口与站点地图 */
+        document.body.classList.add('quiz-done');
+        /* 告诉外层：小测已完成，主页内容可以解锁 */
+        try{ parent.postMessage({type:'quiz-done'}, '*'); }catch(e){}
+      }
+    };
+    row.appendChild(b);
+  });
+  quizEl.appendChild(d);
+});
+
+/* ============ 是否完成过（由外层页面告知） ============ */
+addEventListener('message', function (e) {
+  var d = e.data;
+  if (d && d.type === 'quiz-state') {
+    document.body.classList.toggle('done-before', !!d.done);
+    if (d.done) document.body.classList.add('quiz-done');
+  }
+});
+</script>
+
+
+</body></html>

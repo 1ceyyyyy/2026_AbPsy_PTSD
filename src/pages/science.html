@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>回声图鉴 · 走出回声</title>
+<!--@shared-css@-->
+</head>
+<body>
+
+<nav class="top">
+  <a class="logo" href="index.html">走出回声 · ECHO OUT</a>
+  <a class="link homebtn" href="index.html">⌂ 主页</a>
+  <a class="link active" href="science.html">回声图鉴</a>
+  <a class="link" href="manual.html">助人自助手册</a>
+  <a class="link hot" href="game.html">闯关体验</a>
+</nav>
+
+<header class="page-hero">
+  <span class="crumb">PART 01 · 回声图鉴</span>
+  <h1>回声图鉴：看见 PTSD 的样子</h1>
+  <p>先看懂它的核心症状、诊断标准、常见误解与真实影响，再进入手册与游戏。</p>
+</header>
+
+<section id="science">
+  <div class="sym-grid">
+    <div class="flip wide reveal" onclick="this.classList.toggle('on')">
+      <div class="flip-inner">
+        <div class="face front">
+          <h3>创伤暴露</h3>
+          <p>PTSD 的前提不是"想太多"，而是实际经历、在场目睹，或得知亲密家人/朋友遭遇暴力或意外死亡；也包括救援、警务等工作中的反复、极端接触。</p>
+          <span class="tag">DSM-5-TR 诊断标准 A</span>
+          <span class="hint">点击翻面 → 什么算，什么不算</span>
+        </div>
+        <div class="face back"><span class="label">诊断标准 A · 边界</span>
+          <p><strong>算：</strong>直接经历；在场亲眼目睹；得知亲密家人或朋友遭遇暴力、意外死亡；救援、警务等工作中的反复或极端间接接触。</p>
+          <p><strong>不算：</strong>通过电视、网络、影视、新闻图片得知（非工作性重复接触）。</p>
+          <div class="note">"目击"指在场亲眼看到，不是看视频。是否达到诊断标准，仍需专业人员综合评估。</div>
+        </div>
+      </div>
+    </div>
+    <div class="flip reveal" onclick="this.classList.toggle('on')">
+      <div class="flip-inner">
+        <div class="face front">
+          <h3>侵入性症状</h3>
+          <p>不请自来的闪回、噩梦与痛苦记忆，画面像"重播"一样闯入当下，让人仿佛重新回到事件现场。</p>
+          <span class="tag">DSM-5-TR 症状簇 B</span>
+          <span class="hint">点击翻面 → 它在电影里的样子</span>
+        </div>
+        <div class="face back"><span class="label">影视中的样子</span>
+          <div class="film">《比利·林恩的中场战事》Billy Lynn’s Long Halftime Walk（2016）</div>
+          <p class="clip-warn">含战争、爆炸与死亡画面，可跳过。</p>
+          <div class="clip" id="clip-b">
+            <video id="vid-b" controls preload="none" playsinline width="1280" height="720" poster="media/intrusion.jpg">
+              <source src="media/intrusion.mp4" type="video/mp4">
+              你的浏览器不支持视频播放，可<a href="media/intrusion.mp4">点此下载观看</a>。
+            </video>
+            <button class="clip-hide" type="button" aria-controls="vid-b" aria-expanded="true">收起视频</button>
+          </div>
+          <p>感恩节中场秀上，烟花与礼炮接连炸响，比利在球场与伊拉克战场之间被来回拉扯；战场画面像重播一样闯入当下。这不是“想起”，而是身体被拉回现场。</p>
+          <div class="note">同类呈现：《漫长的季节》王响反复“回到”儿子离开的那个秋天。影视为艺术化呈现，个体表现存在差异。</div>
+        </div>
+      </div>
+    </div>
+    <div class="flip reveal" onclick="this.classList.toggle('on')">
+      <div class="flip-inner">
+        <div class="face front">
+          <h3>回避</h3>
+          <p>刻意避开与创伤有关的地点、人物、对话甚至想法——不是冷漠，而是不敢触碰，怕警报再次拉响。</p>
+          <span class="tag">DSM-5-TR 症状簇 C</span>
+          <span class="hint">点击翻面 → 它在电影里的样子</span>
+        </div>
+        <div class="face back"><span class="label">影视中的样子</span>
+          <div class="film">《海边的曼彻斯特》Manchester by the Sea（2016）</div>
+          <p class="clip-warn">含丧亲与强烈情绪画面，可跳过。</p>
+          <div class="clip" id="clip-c">
+            <video id="vid-c" controls preload="none" playsinline width="1280" height="720" poster="media/avoidance.jpg">
+              <source src="media/avoidance.mp4" type="video/mp4">
+              你的浏览器不支持视频播放，可<a href="media/avoidance.mp4">点此下载观看</a>。
+            </video>
+            <button class="clip-hide" type="button" aria-controls="vid-c" aria-expanded="true">收起视频</button>
+          </div>
+          <p>事故之后，李逃离了家乡，做最底层的杂工，拒绝一切联结与责任。侄子问他“为什么不能留下”，他只说“I can’t beat it”。他不是懒、也不是冷漠——他是在拼命绕开每一个可能触发记忆的角落。</p>
+          <div class="note">回避短期像保护，长期却让"危险地图"越画越大——这正是治疗中要松动的地方。</div>
+        </div>
+      </div>
+    </div>
+    <div class="flip reveal" onclick="this.classList.toggle('on')">
+      <div class="flip-inner">
+        <div class="face front">
+          <h3>认知与情绪的负性改变</h3>
+          <p>持续的负面信念（"都怪我""世界不安全"）、麻木疏离、对活动失去兴趣、难以感受爱与快乐。</p>
+          <span class="tag">DSM-5-TR 症状簇 D</span>
+          <span class="hint">点击翻面 → 它在电影里的样子</span>
+        </div>
+        <div class="face back"><span class="label">影视中的样子</span>
+          <div class="film">《唐山大地震》Aftershock（2010）</div>
+          <p class="clip-warn">含灾难、儿童伤亡与痛哭画面，可跳过。</p>
+          <div class="clip" id="clip-d">
+            <video id="vid-d" controls preload="none" playsinline width="1280" height="720" poster="media/negative.jpg">
+              <source src="media/negative.mp4" type="video/mp4">
+              你的浏览器不支持视频播放，可<a href="media/negative.mp4">点此下载观看</a>。
+            </video>
+            <button class="clip-hide" type="button" aria-controls="vid-d" aria-expanded="true">收起视频</button>
+          </div>
+          <p>32 年后，元妮见到“死而复生”的女儿，第一反应不是笑，而是跪下哭喊“登啊”。她一直背着“是我放弃了女儿”的自责，把后半生留在 1976 年的废墟里。</p>
+          <div class="note">负性信念是 PTSD 的核心症状之一，也是认知加工治疗（CPT）重点工作的对象。</div>
+        </div>
+      </div>
+    </div>
+    <div class="flip reveal" onclick="this.classList.toggle('on')">
+      <div class="flip-inner">
+        <div class="face front">
+          <h3>警觉性增高</h3>
+          <p>易受惊吓、失眠、易怒、难以专注，身体长期处于"备战状态"——一声巨响就可能触发剧烈反应。</p>
+          <span class="tag">DSM-5-TR 症状簇 E</span>
+          <span class="hint">点击翻面 → 它在电影里的样子</span>
+        </div>
+        <div class="face back"><span class="label">影视中的样子</span>
+          <div class="film">《美国狙击手》American Sniper（2014）</div>
+          <p class="clip-warn">含战争与失眠场景，可跳过。</p>
+          <div class="clip" id="clip-e">
+            <video id="vid-e" controls preload="none" playsinline width="1280" height="720" poster="media/hyperarousal.jpg">
+              <source src="media/hyperarousal.mp4" type="video/mp4">
+              你的浏览器不支持视频播放，可<a href="media/hyperarousal.mp4">点此下载观看</a>。
+            </video>
+            <button class="clip-hide" type="button" aria-controls="vid-e" aria-expanded="true">收起视频</button>
+          </div>
+          <p>回家后的夜里，凯尔躺在床上睁着眼，战场的画面仍在脑中闪回；白天的人群、声响和家庭生活都让他无法真正放松。失眠、警觉和“随时要出事”的身体状态，是警觉性增高的常见表现。</p>
+          <div class="note">同类呈现：《拆弹部队》回国士兵面对超市货架无所适从；《兄弟》生日会上的气球声让山姆瞬间爆发。影视为艺术化呈现，个体表现存在差异。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="sym-note reveal">👆 点击卡片翻面：可观看真实影视作品中对PTSD发作的展现片段(艺术化呈现，仅供对照理解，不构成诊断示例)。</p>
+
+  <div class="timeline reveal">
+    <h3>诊断标准 · 时间轴视角</h3>
+    <p class="note">不是所有痛苦经历都等于 PTSD，诊断有清晰的时间与功能标准（依据 DSM-5-TR 简化整理）</p>
+    <div class="tl-track">
+      <div class="tl-step">
+        <div class="t">暴露于创伤事件<span class="f-i tl-i" tabindex="0" role="button" aria-label="查看创伤暴露的边界说明">i<span class="f-pop tl-pop">创伤暴露包括：① 直接经历；② 在场亲眼目睹；③ 得知亲密家人或朋友遭遇暴力、意外死亡；④ 救援、警务等工作中的反复或极端间接接触。通过电视、网络、影视、新闻图片得知不算（工作性重复接触除外）。"目击"指在场亲眼看到，不是看视频。</span></span></div>
+        <p>亲历、在场目睹，或得知亲密家人/朋友遭遇暴力或意外死亡</p>
+      </div>
+      <div class="tl-step">
+        <div class="t">最初 1 个月内</div>
+        <p>出现应激反应属常见现象，多数人会随时间自然缓解</p>
+      </div>
+      <div class="tl-step warn">
+        <div class="t">持续超过 1 个月</div>
+        <p>四类症状持续存在，并带来显著痛苦、影响工作/学习/人际功能</p>
+      </div>
+      <div class="tl-step warn">
+        <div class="t">考虑 PTSD 评估</div>
+        <p>需排除物质或躯体疾病所致，也不能更好地用其他精神障碍解释；6 个月后出现者称"延迟表达"，同样真实</p>
+      </div>
+    </div>
+    <div class="formula reveal">
+      <div class="f-title">PTSD 公式</div>
+      <div class="f-row">
+        <span class="f-block">创伤暴露</span>
+        <span class="f-op">+</span>
+        <span class="f-block">四类症状<span class="f-i" tabindex="0">i<span class="f-pop">侵入、回避、负性认知情绪、警觉（DSM-5-TR 症状簇 B–E）</span></span></span>
+        <span class="f-op">+</span>
+        <span class="f-block">持续超过 1 个月</span>
+        <span class="f-op">+</span>
+        <span class="f-block">显著功能损害</span>
+        <span class="f-break"></span>
+        <span class="f-op">=</span>
+        <span class="f-block result">需考虑 PTSD 的专业评估与诊断</span>
+      </div>
+    </div>
+  </div>
+
+    <div class="myth-lab reveal" id="mythLab">
+    <div class="bottle-zone">
+      <div class="bottle" aria-label="常见误解，点击瓶中的句子查看真相">
+        <div class="bottle-neck" aria-hidden="true"></div>
+        <div class="bottle-body">
+          <div class="bottle-pool" id="mythPool"></div>
+        </div>
+        <div class="bottle-note">点一点瓶里的句子<br>看看真相</div>
+      </div>
+    </div>
+    <div class="diff-zone">
+      <div class="diff-head reveal">
+        <span class="diff-kicker">DIFFERENTIAL · 鉴别</span>
+        <h3>和 PTSD 类似的其他情况</h3>
+        <p>有些表现看起来很像 PTSD，但也许并非如此。哪怕是同一诊断下，每个人的情况不同，处理也会有差异。</p>
+        <p>若想辨析，可以思考这三个问题：① 这件事过去多久了？② 是什么样的创伤？③ 当时多大年龄？</p>
+        <p>这里并不是自我诊断的指南，具体个人情况还请咨询精神科医生。我们只是想让你知道，除了 PTSD，人类的痛苦还有很多不同的形状，被赋予了许多不同的名称。也许现在你还无法准确地命名自己的情况，但请不要怀疑自己，你的痛苦成立。</p>
+      </div>
+      <div class="diff-list">
+        <article class="diff-card reveal">
+          <span class="diff-tag">01 · 时间</span>
+          <h4>急性应激障碍（ASD）</h4>
+          <p>创伤后 3 天–1 个月出现的侵入、回避、解离、警觉等反应。多数会随时间缓解；<br>若满 1 个月仍持续并影响功能，再评估 PTSD。</p>
+          <div class="diff-key">关键：不是"马上贴标签"，也不是"忍一忍就好"。</div>
+        </article>
+        <article class="diff-card reveal">
+          <span class="diff-tag">02 · 创伤类型</span>
+          <h4>复杂性创伤（CPTSD，ICD-11）</h4>
+          <p>长期、反复的创伤（童年虐待、家暴、长期控制）后，除 PTSD 三簇外，还可能有情绪调节困难、负性自我概念、人际关系障碍。DSM-5-TR 未单列，ICD-11 有独立诊断。</p>
+          <div class="diff-key">关键：需要更长期的稳定化、关系修复与专业支持。</div>
+        </article>
+        <article class="diff-card reveal">
+          <span class="diff-tag">03 · 年龄</span>
+          <h4>儿童与青少年</h4>
+          <p>可能表现为游戏性重演、退行、分离焦虑、易怒或冒险、成绩下降，容易被误认为"叛逆"或"不听话"。<br>6 岁以下 DSM-5-TR 有单独标准。</p>
+          <div class="diff-key">关键：让家长/学校参与评估，但不要把孩子的反应当成羞耻。</div>
+        </article>
+      </div>
+      <p class="diff-foot">* 以上为科普区分。诊断与处方需由精神科医生完成。</p>
+    </div>
+  </div>
+
+  <div class="ball-modal" id="ballModal" hidden>
+    <div class="bm-shade" data-close="1"></div>
+    <div class="bm-circle" role="dialog" aria-modal="true" aria-labelledby="bmLabel">
+      <button class="bm-close" id="bmClose" type="button" aria-label="关闭">×</button>
+      <div class="bm-inner">
+        <span class="bm-label" id="bmLabel">真相</span>
+        <p class="bm-text" id="bmText"></p>
+      </div>
+    </div>
+  </div>
+
+<div class="impact-sec">
+    <div class="impact-head reveal">
+      <span class="impact-kicker">IMPACT · 真实影响</span>
+      <h3>症状之外，生活被改变的部分</h3>
+      <p>PTSD 不只发生在回忆里，它会一点点渗进睡眠、专注、关系与身体。</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card reveal">
+        <span class="impact-no">01</span>
+        <h4>睡眠被 "劫持"</h4>
+        <p>噩梦反复出现、入睡困难、夜里频繁惊醒——长期睡眠剥夺又反过来放大焦虑与易怒，形成恶性循环。</p>
+      </div>
+      <div class="impact-card reveal">
+        <span class="impact-no">02</span>
+        <h4>注意力与工作学习</h4>
+        <p>持续警觉消耗大量认知资源，难以专注、记忆下降，原本熟练的任务变得吃力。</p>
+      </div>
+      <div class="impact-card reveal">
+        <span class="impact-no">03</span>
+        <h4>亲密关系与信任</h4>
+        <p>情感麻木与疏离让人"明明想靠近，却推开了所有人"；回避社交让支持系统进一步缩小。</p>
+      </div>
+      <div class="impact-card reveal">
+        <span class="impact-no">04</span>
+        <h4>身体健康</h4>
+        <p>长期应激状态与头痛、肠胃不适、心血管负担等躯体症状相关——心理的创伤，从来都写在身体上。</p>
+      </div>
+    </div>
+
+    <div class="extra-notes reveal">
+      <div class="en-card">
+        <h4>常一起出现</h4>
+        <p>PTSD 常与抑郁、焦虑、物质使用、慢性疼痛和睡眠障碍共存，自杀风险也会升高。主动询问"有没有想伤害自己"不会诱发自杀，反而能打开求助的门。</p>
+      </div>
+      <div class="en-card">
+        <h4>不同人群，不同样子</h4>
+        <p>儿童可能用游戏重演、退行、分离焦虑表达；青少年可能易怒、冒险、成绩下滑；老年人、孕产期女性和救援人员也各有特点。文化背景会影响人如何描述痛苦。</p>
+      </div>
+    </div>
+
+  </div>
+</section><section class="sm-sec">
+  <div class="sm-head">
+    <h2>站点地图 · 从看懂，到陪伴，再到复原</h2>
+    <span class="sm-hint">点击站点进入</span>
+  </div>
+  <div class="map">
+    <span class="map-stamp" aria-hidden="true">ECHO / 01—03</span>
+    <svg class="map-bg" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+      <path class="contour" d="M-20 60C90 30 170 70 250 46S420 4 520 30"/>
+      <path class="contour" d="M-20 96C100 66 180 104 262 82S430 44 540 66"/>
+      <path class="contour" d="M700 392C790 360 880 392 960 366S1110 330 1220 356"/>
+      <path class="contour" d="M660 420C760 388 860 418 950 392S1120 356 1230 380"/>
+      <path class="route" d="M40 300C120 292 176 266 216 252C300 226 430 214 500 190C556 172 568 152 600 144C642 133 722 162 790 196C842 222 882 242 912 252C1000 272 1082 292 1160 300"/>
+      <path class="route-end" d="M1152 294l10 6-10 6z"/>
+    </svg>
+    <a class="spot" href="science.html" style="--x:18%;--y:63%">
+      <span class="pin" aria-hidden="true"></span>
+      <span class="spot-card">
+        <span class="no">01</span>
+        <span class="name">看懂 · 回声图鉴</span>
+        <ul class="items"><li>诊断标准 A + 四大症状簇</li><li>诊断标准时间轴</li><li>常见误解 · 瓶中的真相</li><li>对生活的真实影响</li></ul>
+      </span>
+    </a>
+    <a class="spot up" href="manual.html" style="--x:50%;--y:36%">
+      <span class="pin" aria-hidden="true"></span>
+      <span class="spot-card">
+        <span class="no">02</span>
+        <span class="name">陪伴 · 助人自助手册</span>
+        <ul class="items"><li>「助人篇」如何陪伴身边的人</li><li>「自助篇」安抚自己的小技巧</li></ul>
+      </span>
+    </a>
+    <a class="spot right" href="game.html" style="--x:76%;--y:63%">
+      <span class="pin" aria-hidden="true"></span>
+      <span class="spot-card">
+        <span class="no">03</span>
+        <span class="name">复原 · 像素闯关</span>
+        <ul class="items"><li>在游戏闯关中学习</li><li>一个创伤源起点</li><li>真实的应对方法</li><li>复原不是遗忘</li></ul>
+      </span>
+    </a>
+    <svg class="map-compass" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+      <circle cx="20" cy="19" r="14"/>
+      <path d="M20 8l3.4 12.4L20 18l-3.4 2.4z" fill="currentColor" stroke="none"/>
+      <text x="20" y="39" text-anchor="middle" font-size="7" fill="currentColor" stroke="none">N</text>
+    </svg>
+    <span class="map-legend" aria-hidden="true"><span class="lg-route"></span>路线<span class="lg-pin"></span>站点</span>
+  </div>
+</section>
+
+<a class="float-home" href="index.html" title="返回主页">⌂</a>
+
+<footer>
+  <div class="inner">
+    <div><b>走出回声 · ECHO OUT</b> —— PTSD 互动科普站（课程作品）</div>
+    <div>内容依据 DSM-5-TR、ICD-11 等公开资料整理，仅作科普用途，不能替代专业诊断与治疗。</div>
+    <div>心理援助热线：<span class="hotline">12356</span>（全国统一心理援助热线，24 小时）· 如遇紧急情况请立即拨打 120 / 110 或前往最近医院。</div>
+  
+    <div>本站不收集个人数据；答题记录与主题偏好只保存在你的浏览器本地（localStorage），可随时清除。</div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* 点击视频区域（播放/进度/音量）时，不要触发卡片翻面 */
+document.querySelectorAll('.clip').forEach(c=>{
+  ['click','pointerdown','mousedown','touchstart'].forEach(ev=>c.addEventListener(ev, e=>e.stopPropagation()));
+});
+/* 翻页卡键盘与读屏支持 */
+document.querySelectorAll('.flip').forEach(function(card){
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  function sync(){ card.setAttribute('aria-pressed', card.classList.contains('on') ? 'true' : 'false'); }
+  sync();
+  card.addEventListener('click', sync);
+  card.addEventListener('keydown', function(e){
+    if (e.target.closest('video,a,button')) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('on'); sync(); }
+  });
+});
+</script>
+
+
+
+<script>
+(function(){
+  const pool = document.getElementById('mythPool');
+  const modal = document.getElementById('ballModal');
+  const circle = modal ? modal.querySelector('.bm-circle') : null;
+  const txt = document.getElementById('bmText');
+  const closeBtn = document.getElementById('bmClose');
+  const MYTHS = [
+    {q:'"得 PTSD 的人太脆弱、太玻璃心。"', a:'PTSD 与"坚强与否"无关。它是大脑应激系统在极端事件后的正常保护机制被"卡住"，任何人——包括心理素质极强的人——都可能经历。'},
+    {q:'"时间会冲淡一切，不用管它。"', a:'对多数人是这样，但 PTSD 若不干预可能慢性化，甚至多年后以"延迟表达"出现。及时的心理支持与治疗能显著改善预后。'},
+    {q:'"只有上过战场的人才会得 PTSD。"', a:'车祸、自然灾害、暴力侵害、性侵、突发丧失、长期照护危重病人……任何严重威胁生命或安全感的事件都可能成为诱因。'},
+    {q:'"PTSD 患者情绪不稳定，很危险。"', a:'研究显示 PTSD 患者更多表现为退缩、回避与自我保护，他们更常是痛苦的承受者，而非危险的制造者。污名化只会让人更不敢求助。'},
+    {q:'"TA 没哭没闹，看起来好好的，应该没事。"', a:'麻木、疏离、"像个没事人"本身就是症状之一。表面的平静之下，可能是长期紧绷的警觉和不敢触碰的记忆。'},
+    {q:'"提起那件事会伤害 TA，所以最好别提。"', a:'强行追问不合适，但完全回避会让 TA 感到"这件事是羞耻的"。恰当的做法是：表达愿意倾听，把节奏交还给对方。'},
+    {q:'"过了很久才出现，就不可能是 PTSD 了。"', a:'症状可能在 6 个月甚至更久后才达到完整诊断标准，称为"延迟表达"；早期也可能被麻木、回避掩盖。时间久不等于不是 PTSD，仍值得评估。'},
+    {q:'"创伤后一定会变得更强大，走不出来就是不够努力。"', a:'创伤后成长不是必然，也不是义务。复原没有标准时间表，没有"变强"也不代表失败；能维持日常、愿意求助，本身就是一种恢复。'}
+  ];
+  let W = 0, H = 0, R = 52, balls = [], raf = null, active = null, lastW = R;
+  const reduced = () => document.documentElement.classList.contains('no-motion');
+
+  function measure(){
+    const nw = Math.max(1, pool.clientWidth), nh = Math.max(1, pool.clientHeight);
+    const nr = Math.max(48, Math.min(58, Math.min(nw, nh) * 0.16));
+    const sx = W ? nw / W : 1, sy = H ? nh / H : 1;
+    W = nw; H = nh; R = nr;
+    balls.forEach(b => {
+      b.r = R;
+      b.x *= sx; b.y *= sy;
+      b.el.style.setProperty('--d', (R * 2) + 'px');
+      clamp(b);
+    });
+    if (lastW !== R) { lastW = R; requestAnimationFrame(() => balls.forEach(fit)); }
+  }
+
+  function clamp(b){
+    b.x = Math.max(b.r + 2, Math.min(W - b.r - 2, b.x));
+    b.y = Math.max(b.r + 2, Math.min(H - b.r - 2, b.y));
+  }
+
+  function fit(b){
+    const q = b.el.querySelector('.q');
+    if (!q) return;
+    let fs = 13;
+    b.el.style.fontSize = fs + 'px';
+    const innerH = b.el.clientHeight - 26;
+    const innerW = b.el.clientWidth - 26;
+    let guard = 0;
+    while (guard++ < 40 && fs > 9.5 && (q.scrollHeight > innerH || q.scrollWidth > innerW)) {
+      fs -= 0.4;
+      b.el.style.fontSize = fs + 'px';
+    }
+  }
+
+  function placeInitial(){
+    const cols = 2, rows = Math.ceil(balls.length / cols);
+    balls.forEach((b, i) => {
+      const cx = (i % cols + 0.5) * (W / cols);
+      const cy = (Math.floor(i / cols) + 0.5) * (H / rows);
+      b.x = cx + (Math.random() - 0.5) * 8;
+      b.y = cy + (Math.random() - 0.5) * 8;
+      b.vx = (Math.random() - 0.5) * 0.6;
+      b.vy = (Math.random() - 0.5) * 0.6;
+      clamp(b);
+    });
+  }
+
+  function render(){
+    balls.forEach(b => {
+      b.el.style.transform = 'translate(' + (b.x - b.r) + 'px,' + (b.y - b.r) + 'px)';
+    });
+  }
+
+  function resolve(){
+    for (let pass = 0; pass < 3; pass++) {
+      for (let i = 0; i < balls.length; i++) {
+        for (let j = i + 1; j < balls.length; j++) {
+          const a = balls[i], b = balls[j];
+          let dx = b.x - a.x, dy = b.y - a.y;
+          let d = Math.hypot(dx, dy) || 0.001;
+          const min = a.r + b.r + 2;
+          if (d < min) {
+            const nx = dx / d, ny = dy / d;
+            const push = (min - d) / 2;
+            a.x -= nx * push; a.y -= ny * push;
+            b.x += nx * push; b.y += ny * push;
+            const p = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+            if (p < 0) {
+              a.vx += p * nx * 0.92; a.vy += p * ny * 0.92;
+              b.vx -= p * nx * 0.92; b.vy -= p * ny * 0.92;
+            }
+          }
+        }
+      }
+      balls.forEach(clamp);
+    }
+  }
+
+  function tick(){
+    raf = null;
+    if (active || reduced() || !W || !H) return;
+    balls.forEach(b => { b.x += b.vx; b.y += b.vy; });
+    balls.forEach(b => {
+      if (b.x - b.r < 2) { b.x = b.r + 2; b.vx = Math.abs(b.vx) * 0.94; }
+      if (b.x + b.r > W - 2) { b.x = W - b.r - 2; b.vx = -Math.abs(b.vx) * 0.94; }
+      if (b.y - b.r < 2) { b.y = b.r + 2; b.vy = Math.abs(b.vy) * 0.94; }
+      if (b.y + b.r > H - 2) { b.y = H - b.r - 2; b.vy = -Math.abs(b.vy) * 0.94; }
+    });
+    resolve();
+    render();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function fitAll(){ balls.forEach(fit); }
+
+  function build(){
+    if (!pool) return;
+    pool.innerHTML = '';
+    balls = [];
+    measure();
+    MYTHS.forEach((m, i) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'myth-ball';
+      el.style.setProperty('--d', (R * 2) + 'px');
+      el.setAttribute('aria-label', m.q + ' 查看真相');
+      const q = document.createElement('span');
+      q.className = 'q';
+      q.textContent = m.q;
+      el.appendChild(q);
+      pool.appendChild(el);
+      const b = { el, r: R, x: 0, y: 0, vx: 0, vy: 0, idx: i };
+      el.addEventListener('click', () => open(i, b));
+      balls.push(b);
+    });
+    placeInitial();
+    requestAnimationFrame(() => { fitAll(); resolve(); render(); });
+  }
+
+  function open(i, b){
+    if (!modal || !circle) return;
+    active = b;
+    b.el.classList.add('picked');
+    txt.textContent = MYTHS[i].a;
+    modal.hidden = false;
+    circle.classList.remove('in');
+    void circle.offsetWidth;
+    circle.classList.add('in');
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+  }
+
+  function close(){
+    if (!active) return;
+    const b = active;
+    active = null;
+    modal.hidden = true;
+    b.el.classList.remove('picked');
+    b.vy = 2.2;
+    b.vx = (Math.random() - 0.5) * 1.6;
+    try { b.el.focus({ preventScroll: true }); } catch (e) { b.el.focus(); }
+    if (!reduced()) tick();
+  }
+
+  if (modal) {
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target.dataset && e.target.dataset.close === '1') close(); });
+    modal.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); }
+    });
+  }
+
+  function syncMotion(){
+    if (reduced()) {
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      placeInitial();
+      resolve();
+      render();
+    } else if (!raf && !active) {
+      tick();
+    }
+  }
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => { if (!balls.length) return; measure(); resolve(); render(); }).observe(pool);
+  } else {
+    addEventListener('resize', () => { measure(); resolve(); render(); });
+  }
+  if ('MutationObserver' in window) {
+    new MutationObserver(syncMotion).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  build();
+  syncMotion();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+  setTimeout(fitAll, 600);
+})();
+</script>
+
+<script>
+/* 视频可收起：不看也能读文字说明；不看时暂停，避免背景继续播放 */
+document.querySelectorAll('.clip-hide').forEach(function (btn) {
+  var video = document.getElementById(btn.getAttribute('aria-controls'));
+  if (!video) return;
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    if (open) video.pause();
+    video.hidden = open;
+    btn.setAttribute('aria-expanded', String(!open));
+    btn.textContent = open ? '看视频' : '收起视频';
+  });
+});
+/* 给翻面卡补一个可读的标签 */
+document.querySelectorAll('.flip').forEach(function (card) {
+  var h = card.querySelector('h3');
+  if (h && !card.getAttribute('aria-label')) {
+    card.setAttribute('aria-label', h.textContent + '，按回车展开详解');
+  }
+});
+</script>
+</body></html>
